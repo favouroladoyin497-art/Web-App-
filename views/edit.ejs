@@ -1,0 +1,22 @@
+<%- include("partials/header") %>
+
+<section class="container form-container">
+  <a href="/posts/<%= post.id %>" class="back-link">← Back to post</a>
+  <div class="form-card">
+    <h1 class="form-heading">Edit Post</h1>
+    <p class="form-subheading">
+      Update your headline, category, or story content below.
+    </p>
+
+    <%- include("partials/post-form", {
+      formAction: `/posts/${post.id}/edit`,
+      cancelHref: `/posts/${post.id}`,
+      submitLabel: "Save Changes",
+      post,
+      categories,
+      error
+    }) %>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

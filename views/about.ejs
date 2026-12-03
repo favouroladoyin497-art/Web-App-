@@ -1,0 +1,35 @@
+<%- include("partials/header") %>
+
+<section class="container article-container">
+  <a href="/" class="back-link">← Back to stories</a>
+  <div class="about-card">
+    <span class="eyebrow">Capstone Project</span>
+    <h1 class="article-title">About The Inkwell</h1>
+    <p class="about-lead">
+      <strong>The Inkwell</strong> is a full-stack server-rendered blog application built with
+      <strong>Node.js</strong>, <strong>Express.js</strong>, and <strong>EJS</strong>.
+    </p>
+    <div class="about-grid">
+      <div class="about-item">
+        <h2>Core Features</h2>
+        <ul>
+          <li>Create, read, edit, and delete blog posts</li>
+          <li>Filter stories by category and keyword search</li>
+          <li>Automatic reading time estimation</li>
+          <li>Responsive editorial layout for desktop &amp; mobile</li>
+        </ul>
+      </div>
+      <div class="about-item">
+        <h2>Architecture</h2>
+        <ul>
+          <li><strong>Express.js</strong> handles RESTful routes &amp; form parsing</li>
+          <li><strong>EJS</strong> renders dynamic views &amp; reusable partials</li>
+          <li><strong>In-memory array</strong> stores <%= postCount %> active post(s) this session</li>
+          <li>No external database required</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

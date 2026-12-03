@@ -1,0 +1,69 @@
+<% if (error) { %>
+  <div class="alert alert-error" role="alert">
+    <%= error %>
+  </div>
+<% } %>
+
+<form action="<%= formAction %>" method="POST" class="post-form">
+  <% if (typeof source !== "undefined" && source) { %>
+    <input type="hidden" name="source" value="<%= source %>" />
+  <% } %>
+  <div class="form-group">
+    <label for="title" class="form-label">Post Title <span class="required">*</span></label>
+    <input
+      type="text"
+      id="title"
+      name="title"
+      class="form-input"
+      placeholder="Give your story a compelling headline..."
+      value="<%= post.title %>"
+      required
+      maxlength="140"
+    />
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="author" class="form-label">Author</label>
+      <input
+        type="text"
+        id="author"
+        name="author"
+        class="form-input"
+        placeholder="Your name (defaults to Anonymous)"
+        value="<%= post.author %>"
+        maxlength="60"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="category" class="form-label">Category</label>
+      <select id="category" name="category" class="form-select">
+        <% categories.forEach((cat) => { %>
+          <option value="<%= cat %>" <%= post.category === cat ? "selected" : "" %>>
+            <%= cat %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="content" class="form-label">Content <span class="required">*</span></label>
+    <textarea
+      id="content"
+      name="content"
+      class="form-textarea"
+      rows="11"
+      placeholder="Write your thoughts here... Separate paragraphs with a blank line."
+      required
+    ><%= post.content %></textarea>
+  </div>
+
+  <div class="form-actions">
+    <% if (cancelHref) { %>
+      <a href="<%= cancelHref %>" class="btn btn-secondary">Cancel</a>
+    <% } %>
+    <button type="submit" class="btn btn-primary"><%= submitLabel %></button>
+  </div>
+</form>

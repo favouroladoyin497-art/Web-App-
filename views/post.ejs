@@ -1,0 +1,48 @@
+<%- include("partials/header") %>
+
+<article class="container article-container">
+  <a href="/" class="back-link">← Back to all stories</a>
+
+  <header class="article-header">
+    <div class="post-card-meta">
+      <span class="badge"><%= post.category %></span>
+      <span class="meta-dot" aria-hidden="true">·</span>
+      <span class="meta-text"><%= readTime %></span>
+      <span class="meta-dot" aria-hidden="true">·</span>
+      <span class="meta-text"><%= post.createdAt %></span>
+    </div>
+
+    <h1 class="article-title"><%= post.title %></h1>
+
+    <div class="article-byline">
+      <div class="author-info">
+        <span class="author-avatar" aria-hidden="true">
+          <%= post.author.charAt(0).toUpperCase() %>
+        </span>
+        <div>
+          <div class="author-name"><%= post.author %></div>
+          <div class="post-date">Published <%= post.createdAt %></div>
+        </div>
+      </div>
+
+      <div class="article-actions">
+        <a href="/posts/<%= post.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
+        <form
+          action="/posts/<%= post.id %>/delete"
+          method="POST"
+          onsubmit="return confirm('Delete this post? This cannot be undone.');"
+        >
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <div class="article-body">
+    <% paragraphs.forEach((paragraph) => { %>
+      <p><%= paragraph %></p>
+    <% }) %>
+  </div>
+</article>
+
+<%- include("partials/footer") %>

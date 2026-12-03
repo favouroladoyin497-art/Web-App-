@@ -1,0 +1,22 @@
+<%- include("partials/header") %>
+
+<section class="container form-container">
+  <a href="/" class="back-link">← Back to stories</a>
+  <div class="form-card">
+    <h1 class="form-heading">Write a New Post</h1>
+    <p class="form-subheading">
+      Share an idea, tutorial, or note. Posts are stored in memory for the active server session.
+    </p>
+
+    <%- include("partials/post-form", {
+      formAction: "/posts",
+      cancelHref: "/",
+      submitLabel: "Publish Post",
+      post,
+      categories,
+      error
+    }) %>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

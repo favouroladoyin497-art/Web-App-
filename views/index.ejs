@@ -1,0 +1,138 @@
+<%- include("partials/header") %>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">Express &amp; EJS Capstone</span>
+    <h1 class="hero-title">Ideas worth writing down.</h1>
+    <p class="hero-subtitle">
+      A minimalist editorial blog powered by Node.js, Express, and EJS. Create, read, edit, and organize posts cleanly in real time.
+    </p>
+    <div class="hero-actions">
+      <a href="#compose" class="btn btn-primary">Write a Post</a>
+      <a href="/about" class="btn btn-secondary">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<section id="compose" class="container compose-section">
+  <details class="compose-details" <%= error ? "open" : "" %>>
+    <summary class="compose-summary">
+      <div>
+        <span class="compose-title">+ Create a New Post</span>
+        <span class="compose-hint">Publish directly from the home page</span>
+      </div>
+      <span class="compose-toggle-pill">Compose</span>
+    </summary>
+    <div class="compose-body">
+      <%- include("partials/post-form", {
+        formAction: "/posts",
+        cancelHref: null,
+        submitLabel: "Publish Post",
+        post: draft,
+        categories,
+        error,
+        source: "home"
+      }) %>
+    </div>
+  </details>
+</section>
+
+<section class="container feed-section">
+  <div class="toolbar">
+    <div class="category-pills" role="navigation" aria-label="Filter by category">
+      <a
+        href="/"
+        class="pill <%= !activeCategory ? 'pill-active' : '' %>"
+      >
+        All
+      </a>
+      <% categories.forEach((cat) => { %>
+        <a
+          href="/?category=<%= encodeURIComponent(cat) %><%= searchQuery ? '&q=' + encodeURIComponent(searchQuery) : '' %>"
+          class="pill <%= activeCategory === cat ? 'pill-active' : '' %>"
+        >
+          <%= cat %>
+        </a>
+      <% }) %>
+    </div>
+
+    <form action="/" method="GET" class="search-form">
+      <% if (activeCategory) { %>
+        <input type="hidden" name="category" value="<%= activeCategory %>" />
+      <% } %>
+      <input
+        type="search"
+        name="q"
+        class="search-input"
+        placeholder="Search posts..."
+        value="<%= searchQuery %>"
+        aria-label="Search posts"
+      />
+      <button type="submit" class="btn btn-secondary btn-sm">Search</button>
+    </form>
+  </div>
+
+  <% if (posts.length === 0) { %>
+    <div class="empty-state">
+      <h2>No posts found</h2>
+      <p>
+        <% if (searchQuery || activeCategory) { %>
+          No stories matched your current filter. Try clearing the search or choosing another category.
+        <% } else { %>
+          There are no blog posts yet. Publish the first story!
+        <% } %>
+      </p>
+      <div class="empty-actions">
+        <% if (searchQuery || activeCategory) { %>
+          <a href="/" class="btn btn-secondary">Reset Filters</a>
+        <% } %>
+        <a href="/posts/new" class="btn btn-primary">Write a Post</a>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="posts-grid">
+      <% posts.forEach((post) => { %>
+        <article class="post-card">
+          <div class="post-card-meta">
+            <span class="badge"><%= post.category %></span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span class="meta-text"><%= estimateReadTime(post.content) %></span>
+          </div>
+
+          <h2 class="post-card-title">
+            <a href="/posts/<%= post.id %>"><%= post.title %></a>
+          </h2>
+
+          <p class="post-card-excerpt">
+            <%= post.content.length > 155 ? post.content.slice(0, 155).trim() + "…" : post.content %>
+          </p>
+
+          <div class="post-card-footer">
+            <div class="author-info">
+              <span class="author-avatar" aria-hidden="true">
+                <%= post.author.charAt(0).toUpperCase() %>
+              </span>
+              <div>
+                <div class="author-name"><%= post.author %></div>
+                <div class="post-date"><%= post.createdAt %></div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="/posts/<%= post.id %>" class="read-more">Read</a>
+              <a href="/posts/<%= post.id %>/edit" class="btn btn-secondary btn-xs">Edit</a>
+              <form
+                action="/posts/<%= post.id %>/delete"
+                method="POST"
+                onsubmit="return confirm('Delete this post?');"
+              >
+                <button type="submit" class="btn btn-danger btn-xs">Delete</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,21 @@
+{
+  "name": "blog-capstone-project",
+  "version": "1.0.0",
+  "description": "A Blog web application built with Node.js, Express.js, and EJS (in-memory storage).",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "blog",
+    "express",
+    "ejs",
+    "capstone"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.0.0"
+  }
+}
